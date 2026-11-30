@@ -1,0 +1,49 @@
+/* Dermaga kontrol bawah */
+
+/* ---------- Bottom Dock (Dermaga Kontrol Kiri Bawah) ---------- */
+.bottom-dock {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  z-index: 20;
+}
+
+.dock-btn {
+  height: 34px;
+  background: linear-gradient(180deg, #2e261d 0%, #1c1712 100%);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  color: #eee3cb;
+  font-family: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+.dock-btn:hover {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #3d3326 0%, #261f18 100%);
+  color: #fff;
+}
+.dock-btn.active {
+  border-color: var(--gold-bright);
+  background: var(--gold-grad);
+  color: #171107;
+  font-weight: 700;
+}
+
+.build-toggle-btn {
+  padding: 0 12px;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+.icon-btn {
+  width: 34px;
+  font-size: 14px;
+}

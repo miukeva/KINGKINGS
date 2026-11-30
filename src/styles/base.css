@@ -1,0 +1,101 @@
+/* Variabel, reset, dan utilitas teks */
+
+:root {
+  --bg: #070a08;
+  --panel: rgba(18, 22, 26, 0.94);
+  --panel-2: rgba(26, 32, 38, 0.96);
+  --panel-border: rgba(212, 175, 55, 0.28);
+  --line: rgba(212, 175, 55, 0.18);
+  --line-light: rgba(255, 255, 255, 0.08);
+
+  --gold: #d4af37;
+  --gold-bright: #ffd768;
+  --gold-dim: #997828;
+  --gold-grad: linear-gradient(135deg, #fae59e 0%, #d4af37 55%, #8f6c1e 100%);
+
+  --text: #f0e8d5;
+  --text-bright: #ffffff;
+  --muted: #a49a84;
+
+  --good: #63d668;
+  --warn: #f5b042;
+  --bad: #f0544f;
+  --blue: #5ca5f5;
+
+  --font-head: 'Cinzel', Georgia, 'Times New Roman', serif;
+  --font-body: 'Outfit', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', Consolas, monospace;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+#game {
+  position: fixed;
+  inset: 0;
+  display: block;
+  cursor: grab;
+}
+#game.grabbing {
+  cursor: grabbing;
+}
+
+#ui {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+#ui > * {
+  pointer-events: auto;
+}
+
+body.left-closed #left-panel,
+body.right-closed #right-panel {
+  display: none;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+.muted {
+  color: var(--muted);
+}
+.good-text {
+  color: var(--good);
+}
+.warn-text {
+  color: var(--warn);
+}
+.bad-text {
+  color: var(--bad);
+}
+.highlight {
+  color: var(--gold-bright);
+}
+.text-sm {
+  font-size: 11px;
+}
+.text-xs {
+  font-size: 10px;
+}
+.text-right {
+  text-align: right;
+}

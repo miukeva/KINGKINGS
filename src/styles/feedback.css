@@ -1,0 +1,49 @@
+/* Jeda, petunjuk, dan tooltip */
+
+/* ---------- Jeda & hint ---------- */
+#hint {
+  position: absolute;
+  left: 50%;
+  bottom: 80px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  background: rgba(18, 22, 26, 0.94);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  color: var(--gold-bright);
+  font-size: 11.5px;
+  font-weight: 600;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6);
+  z-index: 25;
+}
+#hint.visible {
+  opacity: 1;
+}
+
+/* ---------- Tooltip ---------- */
+#tooltip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  max-width: 280px;
+  padding: 7px 10px;
+  background: rgba(14, 17, 22, 0.98);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  line-height: 1.45;
+  color: #f2e7d0;
+  opacity: 0;
+  transition: opacity 0.1s ease;
+  pointer-events: none;
+  z-index: 100;
+  white-space: pre-line;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.65);
+}
+#tooltip.visible {
+  opacity: 1;
+}

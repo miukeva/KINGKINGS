@@ -1,0 +1,392 @@
+/* Bilah atas, toolbar, dan speed dial */
+
+/* ---------- Bilah Atas ---------- */
+#topbar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 14px;
+  background: linear-gradient(180deg, #15191f 0%, #0c0f13 100%);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.16);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+  z-index: 20;
+}
+
+/* Status simulasi: nama permukiman, jam, dan kontrol kecepatan. */
+.tb-status {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.tb-clock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 104px;
+}
+.tb-clock-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 12px;
+}
+.tb-settlement {
+  font-family: var(--font-head);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: #d8c089;
+  white-space: nowrap;
+}
+.tb-pause-badge {
+  padding: 1px 4px;
+  border: 1px solid rgba(232, 168, 74, 0.55);
+  border-radius: 3px;
+  background: rgba(232, 168, 74, 0.14);
+  color: #f0b45e;
+  font-family: var(--font-mono);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  visibility: hidden;
+}
+#topbar.paused .tb-pause-badge {
+  visibility: visible;
+}
+.tb-time {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: #fff4dc;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* Garis pemisah tipis antar kelompok. */
+.tb-divider {
+  width: 1px;
+  height: 26px;
+  background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.32), transparent);
+}
+
+/* Kontrol kecepatan sebagai satu grup tersegmentasi. */
+.speed-group {
+  display: flex;
+  gap: 2px;
+  padding: 2px;
+  background: rgba(0, 0, 0, 0.34);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 6px;
+}
+.speed-btn {
+  min-width: 27px;
+  height: 22px;
+  padding: 0 4px;
+  font-size: 10px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  color: #b9ac93;
+  background: transparent;
+  border: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  line-height: 1;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease;
+}
+.speed-btn:hover {
+  background: rgba(212, 175, 55, 0.12);
+  color: #fff;
+}
+.speed-btn.active {
+  background: var(--gold-grad);
+  color: #171107;
+  font-weight: 700;
+}
+.speed-btn.pause-btn .speed-icon {
+  width: 11px;
+  height: 11px;
+  display: block;
+  margin: 0 auto;
+}
+.speed-btn.pause-btn.active {
+  background: rgba(232, 168, 74, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(232, 168, 74, 0.4);
+}
+
+/* Ledger sumber daya: satu blok ringkas dengan pemisah antar entri. */
+.tb-resources {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 34px;
+  min-width: 0;
+  padding: 0 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: rgba(255, 255, 255, 0.022);
+  border: 1px solid rgba(212, 175, 55, 0.16);
+  border-radius: 7px;
+  flex-shrink: 1;
+}
+.tb-resources::-webkit-scrollbar {
+  display: none;
+}
+.chip {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 9px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: 11px;
+  flex-shrink: 0;
+}
+.chip + .chip {
+  border-left: 1px solid rgba(255, 255, 255, 0.06);
+}
+.chip-icon {
+  width: 14px;
+  height: 14px;
+  image-rendering: pixelated;
+}
+.chip-label {
+  color: #a89c85;
+  font-size: 10px;
+  font-weight: 500;
+}
+.chip-value {
+  min-width: 20px;
+  text-align: right;
+  font-family: var(--font-mono);
+  color: #fff7e4;
+  font-size: 11px;
+  font-weight: 600;
+}
+.money-chip {
+  background: rgba(212, 175, 55, 0.07);
+  border-color: transparent;
+}
+.money-chip .chip-value {
+  color: var(--gold-bright);
+}
+
+.tb-spacer {
+  flex: 1 1 auto;
+  min-width: 4px;
+}
+
+/* KPI ringkas di sisi kanan. */
+.tb-stats {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding-left: 16px;
+  border-left: 1px solid rgba(212, 175, 55, 0.14);
+  flex-shrink: 0;
+}
+.tb-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 44px;
+}
+.tb-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #8d8474;
+  font-weight: 600;
+}
+.tb-stat-icon {
+  width: 10px;
+  height: 10px;
+  opacity: 0.8;
+}
+.tb-stat-value {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #f7eed9;
+}
+.tb-stat-value.good {
+  color: var(--good);
+}
+.tb-stat-value.warn {
+  color: var(--warn);
+}
+.tb-stat-value.bad {
+  color: var(--bad);
+}
+
+.tb-actions {
+  display: flex;
+  gap: 6px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+/* ---------- Toolbar & Speed Dial ---------- */
+.tb-settings-btn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  background: linear-gradient(180deg, #262019 0%, #171310 100%);
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 7px;
+  color: #d8cbb0;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.tb-settings-btn:hover {
+  border-color: rgba(255, 215, 104, 0.65);
+  background: linear-gradient(180deg, #31281f 0%, #1d1813 100%);
+  color: #fff;
+}
+.tb-settings-btn.active {
+  border-color: var(--gold-bright);
+  background: var(--gold-grad);
+  color: #171107;
+}
+/* Tombol panel memakai sorotan redup agar ikon tetap terbaca. */
+.tb-panel-btn.active {
+  background: rgba(212, 175, 55, 0.16);
+  color: var(--gold-bright);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 226, 141, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.tb-settings-icon {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+}
+
+.speed-dial {
+  display: none;
+  position: absolute;
+  flex-direction: column;
+  gap: 6px;
+  padding: 7px;
+  background: linear-gradient(180deg, rgba(30, 27, 22, 0.99) 0%, rgba(15, 14, 12, 0.99) 100%);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(14px);
+  z-index: 40;
+}
+.speed-dial.open {
+  display: flex;
+  animation: dial-in 0.14s ease-out;
+}
+@keyframes dial-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.settings-dial {
+  top: calc(100% + 10px);
+  right: 0;
+}
+.construct-dial {
+  bottom: 0;
+  left: calc(100% + 6px);
+  flex-direction: row;
+}
+.construct-dial .dial-item {
+  min-width: 98px;
+  height: 36px;
+  padding: 0 9px;
+}
+
+.dial-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 158px;
+  height: 38px;
+  padding: 0 12px;
+  background: linear-gradient(180deg, #2a231b 0%, #1a1510 100%);
+  border: 1px solid #453827;
+  border-radius: var(--radius-sm);
+  color: #efe4cc;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.dial-item:hover {
+  border-color: var(--gold);
+  background: linear-gradient(180deg, #3a3024 0%, #241d16 100%);
+  color: #fff;
+}
+.dial-item.active {
+  border-color: var(--gold-bright);
+  background: rgba(212, 175, 55, 0.2);
+  color: var(--gold-bright);
+}
+.dial-item-icon {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+.dial-item-label {
+  flex: 1;
+  white-space: nowrap;
+}
+
+.tool-hint {
+  display: none;
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 6px 12px;
+  background: rgba(14, 17, 22, 0.96);
+  border: 1px solid var(--gold);
+  border-radius: var(--radius-sm);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--gold-bright);
+  line-height: 1.4;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  z-index: 30;
+}
+.tool-hint.visible {
+  display: block;
+}
+.tool-hint.danger {
+  border-color: var(--bad);
+  color: #ffc4ba;
+}

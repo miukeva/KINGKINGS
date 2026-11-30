@@ -1,0 +1,22 @@
+/**
+ * Gaya antarmuka KINGKINGS.
+ *
+ * Berkas ini hanya berisi daftar @import — urutan import di sini menentukan
+ * urutan cascade, sama seperti urutan aturan pada style.css versi monolit.
+ */
+@import './base.css';
+@import './topbar.css';
+@import './controls.css';
+@import './panels.css';
+@import './details.css';
+@import './dock.css';
+@import './buildbar.css';
+@import './feedback.css';
+@import './modals.css';
+@import './icons.css';
+@import './lists.css';
+@import './detail-sections.css';
+@import './map-dock.css';
+@import './build-cards.css';
+@import './scrollbars.css';
+@import './responsive.css';

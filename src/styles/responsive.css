@@ -1,0 +1,502 @@
+/* Responsivitas */
+
+/* ---------- Responsivitas ---------- */
+@media (max-width: 1400px) {
+  #build-bar {
+    width: min(940px, calc(100vw - 24px));
+  }
+}
+
+@media (max-width: 1320px) {
+  .tb-resources {
+    padding: 0;
+  }
+  .chip {
+    padding: 0 7px;
+  }
+}
+
+@media (max-width: 1180px) {
+  #topbar {
+    gap: 10px;
+    padding: 0 10px;
+  }
+  #left-panel {
+    width: 250px;
+  }
+  #right-panel {
+    width: 300px;
+  }
+  .tb-stats {
+    display: none;
+  }
+  #build-bar {
+    width: min(880px, calc(100vw - 24px));
+  }
+  body.build-open .bottom-dock {
+    display: none;
+  }
+  .build-search {
+    width: 120px;
+  }
+}
+
+@media (max-width: 860px) {
+  #topbar {
+    height: 50px;
+  }
+  .tb-settlement {
+    display: none;
+  }
+  .chip-label {
+    display: none;
+  }
+  .side-panel {
+    top: 56px;
+  }
+  #left-panel {
+    width: 220px;
+    bottom: 56px;
+  }
+  #right-panel {
+    width: 260px;
+    bottom: 12px;
+  }
+  #build-bar {
+    left: 12px;
+    right: 12px;
+    bottom: 56px;
+    transform: none;
+    max-width: none;
+  }
+}
+
+/* ===== Musim, cuaca, titah, minimap, peristiwa, pasar ===== */
+.season-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 12px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+}
+.season-icon {
+  width: 22px;
+  height: 22px;
+  image-rendering: pixelated;
+}
+.weather-icon {
+  opacity: 0.95;
+}
+.season-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+.season-name {
+  font-family: var(--font-head);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+}
+.season-day {
+  font-size: 9.5px;
+  color: var(--muted);
+}
+.tb-panel-btn.dim {
+  opacity: 0.5;
+}
+.chip.flash {
+  animation: chipFlash 0.9s ease;
+}
+@keyframes chipFlash {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 215, 104, 0.9);
+    background: rgba(255, 215, 104, 0.25);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(255, 215, 104, 0);
+  }
+}
+.dial-item.active {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+}
+
+.quest-widget {
+  position: absolute;
+  top: 66px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 330px;
+  background: linear-gradient(180deg, rgba(26, 30, 36, 0.93), rgba(14, 17, 21, 0.93));
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 8px 26px rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(10px);
+  z-index: 15;
+  overflow: hidden;
+}
+.quest-widget.has-claim {
+  border-color: var(--gold-bright);
+  box-shadow:
+    0 0 0 1px rgba(255, 215, 104, 0.4),
+    0 0 22px rgba(255, 215, 104, 0.25);
+}
+.quest-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 7px 12px;
+  background: transparent;
+  border: 0;
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+.quest-head-icon {
+  width: 18px;
+  height: 18px;
+  image-rendering: pixelated;
+}
+.quest-head-title {
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--gold-bright);
+}
+.quest-head-count {
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--muted);
+}
+.quest-badge {
+  background: var(--gold);
+  color: #1a1204;
+  font-weight: 800;
+  font-size: 10px;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  animation: pulseBadge 1.2s infinite;
+}
+@keyframes pulseBadge {
+  50% {
+    transform: scale(1.18);
+  }
+}
+.quest-caret {
+  color: var(--muted);
+  font-size: 11px;
+}
+.quest-body {
+  padding: 0 10px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.quest-row {
+  padding: 7px 9px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-md);
+}
+.quest-row.done {
+  border-color: var(--gold);
+  background: rgba(212, 175, 55, 0.1);
+}
+.quest-title-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.quest-title {
+  font-weight: 600;
+  font-size: 12.5px;
+}
+.quest-progress {
+  font-size: 10.5px;
+  color: var(--muted);
+}
+.quest-desc {
+  font-size: 11px;
+  color: var(--muted);
+  margin: 2px 0 5px;
+}
+.quest-bar {
+  height: 5px;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 3px;
+  overflow: hidden;
+}
+.quest-bar-fill {
+  height: 100%;
+  background: var(--gold-grad);
+  transition: width 0.4s;
+}
+.quest-reward-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5px;
+  min-height: 20px;
+}
+.quest-reward {
+  font-size: 10.5px;
+  color: var(--gold);
+}
+.quest-claim {
+  background: var(--gold-grad);
+  color: #1a1204;
+  border: 0;
+  border-radius: var(--radius-sm);
+  font-weight: 800;
+  font-size: 11px;
+  padding: 3px 12px;
+  cursor: pointer;
+  animation: pulseBadge 1.2s infinite;
+}
+.quest-empty {
+  padding: 8px;
+  font-size: 12px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.minimap {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 4px;
+  background: rgba(14, 17, 21, 0.9);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius-md);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  z-index: 14;
+}
+.minimap canvas {
+  display: block;
+  width: 176px;
+  height: 128px;
+  cursor: crosshair;
+  border-radius: 3px;
+}
+body:not(.right-closed) .minimap {
+  right: 368px;
+}
+
+.event-modal {
+  max-width: 520px;
+  border-color: var(--gold);
+  box-shadow: 0 0 40px rgba(212, 175, 55, 0.25);
+}
+.event-head {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.event-icon {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+.event-text {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 6px;
+}
+.event-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.event-choice {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  border-left-width: 4px;
+  border-radius: var(--radius-md);
+  color: var(--text);
+  cursor: pointer;
+  font-family: var(--font-body);
+  transition:
+    background 0.15s,
+    transform 0.1s;
+}
+.event-choice:hover:not(:disabled) {
+  background: rgba(212, 175, 55, 0.14);
+  transform: translateX(3px);
+}
+.event-choice:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.event-choice.tone-good {
+  border-left-color: var(--good);
+}
+.event-choice.tone-neutral {
+  border-left-color: var(--blue);
+}
+.event-choice.tone-risk {
+  border-left-color: var(--warn);
+}
+.event-choice-label {
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.event-choice-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.trade-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.trade-money {
+  font-size: 16px;
+  color: var(--gold-bright);
+  font-weight: 600;
+}
+.trade-icon {
+  width: 24px;
+  height: 24px;
+  image-rendering: pixelated;
+}
+.trade-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.trade-row {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius-md);
+}
+.trade-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.trade-res {
+  font-weight: 600;
+}
+.trade-prices {
+  display: flex;
+  flex-direction: column;
+  font-size: 11.5px;
+}
+.trade-buy-price {
+  color: var(--warn);
+}
+.trade-sell-price {
+  color: var(--good);
+}
+.trade-actions {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.season-card {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 6px 0;
+}
+.season-card-icon {
+  width: 32px;
+  height: 32px;
+  image-rendering: pixelated;
+}
+.season-card-name {
+  font-family: var(--font-head);
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+.policy-seg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  margin-bottom: 6px;
+}
+.policy-btn {
+  padding: 6px 0;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+.policy-btn.active {
+  background: var(--gold-grad);
+  color: #1a1204;
+  border-color: var(--gold-bright);
+}
+.text-sm {
+  font-size: 11.5px;
+}
+
+@media (max-width: 1100px) {
+  .season-text {
+    display: none;
+  }
+  .quest-widget {
+    top: 62px;
+    width: 280px;
+  }
+  .minimap {
+    display: none;
+  }
+}
+.quest-widget {
+  top: 66px;
+  left: 16px;
+  transform: none;
+  width: 280px;
+}
+body:not(.left-closed) .quest-widget {
+  display: none;
+}
+.quest-desc {
+  display: none;
+}
+.quest-row {
+  padding: 6px 8px;
+}
+.season-chip {
+  margin-left: 6px;
+  padding: 3px 8px;
+  gap: 6px;
+}
+.tb-clock {
+  min-width: 0;
+}
+.season-icon {
+  width: 18px;
+  height: 18px;
+}
+.quest-title-line {
+  margin-bottom: 4px;
+}

@@ -1,0 +1,98 @@
+/* Ikon antarmuka */
+
+/* ---------- Ikon Antarmuka (satu bahasa visual) ---------- */
+.tb-stat-icon,
+.speed-icon,
+.btn-icon,
+.search-icon,
+.panel-title-icon,
+.filter-icon,
+.sex-icon,
+.act-icon,
+.meter-icon,
+.hero-icon,
+.hero-thumb,
+.mood-icon,
+.section-icon,
+.stat-icon,
+.need-icon,
+.skill-icon,
+.row-thumb,
+.row-sex-icon,
+.job-thumb,
+.job-state-icon,
+.recipe-icon,
+.recipe-arrow-icon,
+.dock-icon,
+.tag-icon,
+.build-header-icon,
+.build-cat-icon,
+.build-thumb,
+.inline-icon,
+.cost-chip-icon,
+.chip-icon,
+.flow-icon {
+  image-rendering: pixelated;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+.btn-icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+.close-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.close-btn .btn-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- Top bar: ikon statistik ---------- */
+.tb-stat-label {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.tb-stat-icon {
+  width: 11px;
+  height: 11px;
+  opacity: 0.9;
+}
+.speed-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.speed-icon {
+  width: 12px;
+  height: 12px;
+}
+
+/* ---------- Pencarian dengan ikon ---------- */
+.search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.search-wrap .search-input {
+  margin-bottom: 0;
+  padding-left: 27px;
+}
+.search-icon {
+  position: absolute;
+  left: 8px;
+  width: 13px;
+  height: 13px;
+  opacity: 0.75;
+  pointer-events: none;
+}

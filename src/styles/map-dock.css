@@ -1,0 +1,11 @@
+/* Dermaga peta */
+
+/* ---------- Dermaga peta ---------- */
+.dock-icon {
+  width: 16px;
+  height: 16px;
+}
+.build-toggle-btn {
+  gap: 6px;
+  padding: 0 12px;
+}

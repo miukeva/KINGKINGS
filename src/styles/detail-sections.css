@@ -1,0 +1,149 @@
+/* Bagian detail: hero, seksi, kebutuhan */
+
+/* ---------- Panel detail: hero, seksi, kebutuhan ---------- */
+.detail-sub {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.hero-icon {
+  width: 24px;
+  height: 24px;
+}
+.hero-thumb {
+  width: 28px;
+  height: 28px;
+}
+.hero-mood-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.mood-icon {
+  width: 10px;
+  height: 10px;
+}
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.section-icon {
+  width: 12px;
+  height: 12px;
+  flex-shrink: 0;
+}
+.stat-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.stat-icon {
+  width: 11px;
+  height: 11px;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+.activity-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.need-label {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.need-icon {
+  width: 11px;
+  height: 11px;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+.skill-name {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.skill-icon {
+  width: 11px;
+  height: 11px;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+.assign-name {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.row-thumb {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.row-sex-icon {
+  width: 11px;
+  height: 11px;
+  flex-shrink: 0;
+}
+.inline-icon {
+  width: 11px;
+  height: 11px;
+  vertical-align: middle;
+}
+.job-name-cell {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+.job-thumb {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.job-state {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 3px;
+}
+.job-state-icon {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.recipe-badge {
+  flex-wrap: wrap;
+}
+.recipe-side {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.recipe-icon {
+  width: 12px;
+  height: 12px;
+}
+.recipe-qty {
+  font-family: var(--font-mono);
+}
+.recipe-plus {
+  color: var(--muted);
+}
+.recipe-arrow-icon {
+  width: 12px;
+  height: 12px;
+  display: block;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.tag-icon {
+  width: 10px;
+  height: 10px;
+}

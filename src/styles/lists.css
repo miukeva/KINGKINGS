@@ -1,0 +1,67 @@
+/* Filter, gender, dan meter panel kiri */
+
+/* ---------- Panel kiri: filter, gender, meter ---------- */
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.panel-title-icon {
+  width: 15px;
+  height: 15px;
+}
+.panel-filter-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+}
+.filter-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  padding: 4px 6px;
+  font-size: 10.5px;
+}
+.filter-label {
+  white-space: nowrap;
+}
+.filter-icon {
+  width: 11px;
+  height: 11px;
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+.sex-icon {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.sex-male {
+  filter: saturate(1.1);
+}
+.char-name-line {
+  align-items: center;
+}
+.char-activity-badge {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+.act-icon {
+  width: 10px;
+  height: 10px;
+  flex-shrink: 0;
+}
+.meter-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+}
+.meter-icon {
+  width: 9px;
+  height: 9px;
+  opacity: 0.8;
+}
