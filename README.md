@@ -1,5 +1,10 @@
 # KINGKINGS
 
+[![GitHub](https://img.shields.io/badge/GitHub-miukeva%2FKINGKINGS-181717?logo=github)](https://github.com/miukeva/KINGKINGS)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Vite](https://img.shields.io/badge/Vite-6-646CFF?logo=vite&logoColor=white)](https://vite.dev/)
+
 Simulasi kerajaan abad pertengahan yang berfokus pada karakter, ekonomi, dan
 kehidupan permukiman. Proyek ini adalah **vertical slice Tahap 1** dari GDD:
 satu permukiman kecil yang benar-benar berjalan, bukan seluruh konsep kerajaan.

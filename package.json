@@ -4,6 +4,16 @@
   "version": "0.1.0",
   "type": "module",
   "description": "Simulasi kerajaan abad pertengahan - vertical slice Tahap 1",
+  "license": "MIT",
+  "author": "keva (miukeva)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/miukeva/KINGKINGS.git"
+  },
+  "homepage": "https://github.com/miukeva/KINGKINGS",
+  "bugs": {
+    "url": "https://github.com/miukeva/KINGKINGS/issues"
+  },
   "scripts": {
     "dev": "vite",
     "build": "npm run typecheck && vite build",
